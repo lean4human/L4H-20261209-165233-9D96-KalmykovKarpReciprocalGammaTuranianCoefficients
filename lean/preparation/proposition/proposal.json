@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a sequence $(g_n)_{n\\ge0}$ satisfying the hypotheses below, define the formal series\n$$\ng(\\mu,x)=\\sum_{n=0}^\\infty g_n R(n+\\mu)x^n,\n\\qquad R(t)=\\frac{1}{\\Gamma(t)}.\n$$\nThe reciprocal Gamma function $R$ takes the value zero at each nonpositive integer.",
+      "id": "reciprocal-gamma-series",
+      "lean_fragment": "noncomputable def KalmykovKarpReciprocalGamma.rgamma (t : ℝ) : ℝ :=\n  (Real.Gamma t)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Form the Turánian\n$$\n\\Delta_{\\mu,\\alpha,\\beta}(x)\n = g(\\mu+\\alpha,x)g(\\mu+\\beta,x)-g(\\mu,x)g(\\mu+\\alpha+\\beta,x).\n$$\nThe coefficient in degree $m$ is given by the Cauchy product.\n$$\n[x^m]\\Delta_{\\mu,\\alpha,\\beta}(x)\n=\\sum_{k=0}^{m} g_k g_{m-k}\n\\left(R(k+\\mu+\\alpha)R(m-k+\\mu+\\beta)\n      -R(k+\\mu)R(m-k+\\mu+\\alpha+\\beta)\\right).\n$$",
+      "id": "turanian-cauchy-coefficient",
+      "lean_fragment": "noncomputable def KalmykovKarpReciprocalGamma.turanCoeff\n    (g : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1),\n    g k * g (m - k) *\n      (KalmykovKarpReciprocalGamma.rgamma (k + μ + α) *\n          KalmykovKarpReciprocalGamma.rgamma (m - k + μ + β) -\n        KalmykovKarpReciprocalGamma.rgamma (k + μ) *\n          KalmykovKarpReciprocalGamma.rgamma (m - k + μ + α + β))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence $(g_n)$ is real, nonnegative, and has at least one nonzero term.",
+      "id": "nontrivial-nonnegative-sequence",
+      "lean_fragment": "def KalmykovKarpReciprocalGamma.AdmissibleSeq (g : ℕ → ℝ) : Prop :=\n  (∃ n, g n ≠ 0) ∧\n    (∀ n, 0 ≤ g n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It satisfies $g_{n-1}g_{n+1}\\le g_n^2$ for every integer $n\\ge1$.",
+      "id": "discrete-log-concavity",
+      "lean_fragment": "    (∀ n : ℕ, 1 ≤ n → g (n - 1) * g (n + 1) ≤ g n ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The zero condition in §1 says that if $g_i=0$ then $g_j=0$ for every integer $j\\ge i$.",
+      "id": "zero-tail-condition",
+      "lean_fragment": "    (∀ i j : ℕ, i ≤ j → g i = 0 → g j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $\\mu,\\alpha,\\beta$ are real and satisfy $\\alpha,\\beta>0$, $\\mu\\ge-1$, $\\mu+\\alpha\\ge0$, $\\mu+\\beta\\ge0$.",
+      "id": "real-shift-domain",
+      "lean_fragment": "  ∀ (g : ℕ → ℝ), KalmykovKarpReciprocalGamma.AdmissibleSeq g → ∀ μ α β : ℝ,\n    0 < α → 0 < β → -1 ≤ μ → 0 ≤ μ + α → 0 ≤ μ + β →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such sequence and every admissible triple of real parameters, is this coefficient strictly positive for every integer $m\\ge0$?",
+      "id": "universal-strict-coefficient-positivity",
+      "lean_fragment": "      ∀ m : ℕ, 0 < KalmykovKarpReciprocalGamma.turanCoeff g μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-54c72165cf0dae41b56923d0588961aa9cfbc56b",
+  "reading": {
+    "en": {
+      "contribution": "The target records the weighted Cauchy coefficient with the printed shift bounds and sequence hypotheses. A negative coefficient at an admissible sequence, triple and degree gives the negation.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed the coefficient conjecture in 2012. TrureTuring supplies the degree-two counterexample for the constant unit sequence at the pinned revision.",
+      "motivation": "Conjecture 1 asks whether the unit-shift coefficient assertion in Theorem 2 extends to arbitrary positive real shifts. The sign describes the formal Turánian at each degree.",
+      "statement": "For a sequence $(g_n)_{n\\ge0}$ satisfying the hypotheses below, define the formal series\n$$\ng(\\mu,x)=\\sum_{n=0}^\\infty g_n R(n+\\mu)x^n,\n\\qquad R(t)=\\frac{1}{\\Gamma(t)}.\n$$\nThe reciprocal Gamma function $R$ takes the value zero at each nonpositive integer. Form the Turánian\n$$\n\\Delta_{\\mu,\\alpha,\\beta}(x)\n = g(\\mu+\\alpha,x)g(\\mu+\\beta,x)-g(\\mu,x)g(\\mu+\\alpha+\\beta,x).\n$$\nThe coefficient in degree $m$ is given by the Cauchy product.\n$$\n[x^m]\\Delta_{\\mu,\\alpha,\\beta}(x)\n=\\sum_{k=0}^{m} g_k g_{m-k}\n\\left(R(k+\\mu+\\alpha)R(m-k+\\mu+\\beta)\n      -R(k+\\mu)R(m-k+\\mu+\\alpha+\\beta)\\right).\n$$\nFor every such sequence and every admissible triple of real parameters, is this coefficient strictly positive for every integer $m\\ge0$?",
+      "title": "Kalmykov–Karp Conjecture 1 on positive reciprocal gamma Turánian coefficients"
+    },
+    "zh": {
+      "contribution": "冻结目标明确给出带权柯西系数、数列假设和五项实参数约束。在一组满足条件的数列、位移参数和次数下得到负系数，即可否证该全称命题。",
+      "credit": "S. I. Kalmykov 与 D. B. Karp 于 2012 年提出该系数猜想。TrureTuring 的固定提交给出常数一数列的二次项反例。",
+      "motivation": "猜想 1 询问定理 2 的系数正性结论能否从单位位移推广到任意正实位移。系数的符号逐次刻画形式 Turán 差式。",
+      "statement": "设数列 $(g_n)_{n\\ge0}$ 满足下列假设，定义形式级数\n$$\ng(\\mu,x)=\\sum_{n=0}^\\infty g_n R(n+\\mu)x^n,\n\\qquad R(t)=\\frac{1}{\\Gamma(t)}.\n$$\n倒数伽马函数 $R$ 在每个非正整数处取值为零。考虑 Turán 差式\n$$\n\\Delta_{\\mu,\\alpha,\\beta}(x)\n = g(\\mu+\\alpha,x)g(\\mu+\\beta,x)-g(\\mu,x)g(\\mu+\\alpha+\\beta,x).\n$$\n由柯西乘积得到其 $m$ 次项系数\n$$\n[x^m]\\Delta_{\\mu,\\alpha,\\beta}(x)\n=\\sum_{k=0}^{m} g_k g_{m-k}\n\\left(R(k+\\mu+\\alpha)R(m-k+\\mu+\\beta)\n      -R(k+\\mu)R(m-k+\\mu+\\alpha+\\beta)\\right).\n$$\n对于每个这样的数列与每组满足条件的实参数，这个系数是否对所有整数 $m\\ge0$ 都严格为正？",
+      "title": "Kalmykov–Karp 猜想 1 的倒数伽马 Turán 差式系数正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165233-9D96-KalmykovKarpReciprocalGammaTuranianCoefficients",
+  "review_scope": {
+    "boundary_cases": "Degree zero, the base endpoint −1 and the two shifted endpoints zero are included. The reciprocal Gamma kernel is zero at its poles.",
+    "correspondence": {
+      "conclusion": "The coefficient of every natural degree is strictly positive for every admissible sequence and every triple in the given real parameter domain.",
+      "correspondence": "The Cauchy formula, sequence conditions, shift bounds and strict all-degree conclusion agree across the English and Chinese readings and the frozen Lean proposition.",
+      "definitions": "Use the reciprocal real Gamma kernel of equation (20), extended by zero at poles, and the finite weighted Cauchy coefficient of the shifted product difference.",
+      "hypotheses": "Theorem 2 supplies nontriviality, nonnegativity and ordinary log-concavity, with the zero condition specified in §1. Conjecture 1 supplies the real shift bounds.",
+      "reviewer": "site-review-1MZ79TK54i4txn7sSzCm9wFEDJlDTOGYQ3hneIjH5rM",
+      "scope": "The recorded target covers the coefficient assertion. The independently worded first sentence concerns log-concavity on the positive μ axis for each fixed nonnegative x.",
+      "source_statement": "The “Moreover” sentence of Conjecture 1 in §3 on p. 9 of arXiv:1206.4814v1 asserts positive coefficients of a shifted Turánian."
+    },
+    "dependencies": "Paper §1 gives the zero condition, §3 introduces formal series, equation (20) supplies the coefficients and Conjecture 1 gives the shift domain. Lean uses Mathlib Gamma and finite sums.",
+    "domains": "The sequence is indexed by natural numbers and has real values. The base and shifts are real, and the degree and summation indices are natural.",
+    "nonvacuity": "The constant unit sequence satisfies all four sequence conditions. The bounds admit μ=0 and α=β=1, and degree two is allowed.",
+    "preparer": "site-publication-54c72165cf0dae41b56923d0588961aa9cfbc56b",
+    "reviewer": "site-review-1MZ79TK54i4txn7sSzCm9wFEDJlDTOGYQ3hneIjH5rM",
+    "source_sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83",
+    "target_digest": "7ca18ec5e217ece053e39a93c62ee9523121df02ab8034f8a5af1159c6c4cb56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "§3, p. 9, Conjecture 1, the sentence beginning “Moreover”. See also Theorem 2 and equation (20), p. 8.",
+    "path": "README.md",
+    "prior_credit": "S. I. Kalmykov and D. B. Karp posed the coefficient conjecture in arXiv:1206.4814v1. TrureTuring formalized an interior counterexample of degree two for the constant unit sequence. The witness is D5.S3.Analytic.ReciprocalGammaTuran.Interior.interior_failure, used in D5.S3.Analytic.ReciprocalGammaTuran.Result.result.",
+    "revision": "54c72165cf0dae41b56923d0588961aa9cfbc56b",
+    "sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83"
+  },
+  "source_digest": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83",
+  "sources": {
+    "README.md": {
+      "sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The reciprocal Gamma function, with value zero at its poles. -/\nnoncomputable def KalmykovKarpReciprocalGamma.rgamma (t : ℝ) : ℝ :=\n  (Real.Gamma t)⁻¹\n\n/-- The sequence hypotheses of Theorem 2, using the zero condition on p. 2. -/\ndef KalmykovKarpReciprocalGamma.AdmissibleSeq (g : ℕ → ℝ) : Prop :=\n  (∃ n, g n ≠ 0) ∧\n    (∀ n, 0 ≤ g n) ∧\n    (∀ n : ℕ, 1 ≤ n → g (n - 1) * g (n + 1) ≤ g n ^ 2) ∧\n    (∀ i j : ℕ, i ≤ j → g i = 0 → g j = 0)\n\n/-- The degree-m Cauchy coefficient of the shifted Turánian of (20). -/\nnoncomputable def KalmykovKarpReciprocalGamma.turanCoeff\n    (g : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1),\n    g k * g (m - k) *\n      (KalmykovKarpReciprocalGamma.rgamma (k + μ + α) *\n          KalmykovKarpReciprocalGamma.rgamma (m - k + μ + β) -\n        KalmykovKarpReciprocalGamma.rgamma (k + μ) *\n          KalmykovKarpReciprocalGamma.rgamma (m - k + μ + α + β))\n\n/-- Conjecture 1, the coefficient positivity assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (g : ℕ → ℝ), KalmykovKarpReciprocalGamma.AdmissibleSeq g → ∀ μ α β : ℝ,\n    0 < α → 0 < β → -1 ≤ μ → 0 ≤ μ + α → 0 ≤ μ + β →\n      ∀ m : ℕ, 0 < KalmykovKarpReciprocalGamma.turanCoeff g μ α β m\n",
+    "state": "preparing",
+    "target_digest": "7ca18ec5e217ece053e39a93c62ee9523121df02ab8034f8a5af1159c6c4cb56"
+  },
+  "target_id": "proposition"
+}

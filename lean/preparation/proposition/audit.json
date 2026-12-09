@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Mathlib totalizes real Gamma to zero at its poles and inverse preserves zero. This gives the stated kernel at −1 and 0.",
+      "clause": "reciprocal-gamma-series",
+      "conclusion": "This formal series identifies the input coefficients for the finite Turánian sum in the target.",
+      "definitions": "The degree n coefficient is g_n times the reciprocal of Γ(n+μ). The target defines inverse real Gamma as the kernel.",
+      "dependencies": "The convention at the start of §3 makes the series formal. Only finite Cauchy products enter the coefficient expression.",
+      "hypotheses": "The sequence hypotheses and shift bounds apply in the universal proposition. The kernel is defined on the real line.",
+      "nonvacuity": "The constant unit sequence gives the reciprocal Gamma kernel at every degree and satisfies the sequence hypotheses.",
+      "quantifiers": "Equation (20) indexes the real coefficients by all natural degrees n, starting at zero.",
+      "scope_and_credit": "The series comes from Kalmykov and Karp, equation (20) on p. 8 of arXiv:1206.4814v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the sum contains k=0. Every summand has k≤m, so natural subtraction gives the complementary degree.",
+      "clause": "turanian-cauchy-coefficient",
+      "conclusion": "The product at μ+α and μ+β is the minuend. The product at μ and μ+α+β is the subtrahend.",
+      "definitions": "Both Cauchy products multiply the degree k and degree m−k terms and have the same weight g_k g_{m−k}.",
+      "dependencies": "The two products are formed using equation (20) and the shifted difference in Conjecture 1 on p. 9.",
+      "hypotheses": "The coefficient is defined for arbitrary real shifts. The positivity proposition specifies the admissible triples.",
+      "nonvacuity": "With every g_n equal to one, the same finite sum reduces to the unweighted display in the paper.",
+      "quantifiers": "At each natural degree m, the summation index k runs from zero through m inclusively.",
+      "scope_and_credit": "The weighted formula expands the authors’ displayed Turánian. The following unweighted display is its constant unit sequence specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is included in both conditions. Individual zero terms are permitted subject to the zero-tail condition.",
+      "clause": "nontrivial-nonnegative-sequence",
+      "conclusion": "These conditions restrict the sequences entering the universal coefficient positivity assertion.",
+      "definitions": "The type ℕ → ℝ gives the real sequence g_n with indices starting at zero.",
+      "dependencies": "The opening of Theorem 2 supplies these two hypotheses, which Conjecture 1 invokes.",
+      "hypotheses": "Nontriviality and nonnegativity are the first two conjuncts of the Lean sequence hypothesis.",
+      "nonvacuity": "The constant unit sequence is nonnegative and witnesses nontriviality at index zero.",
+      "quantifiers": "A nonzero value is required at some natural index and a nonnegative value is required at every natural index.",
+      "scope_and_credit": "The sequence hypothesis follows Kalmykov and Karp’s Theorem 2 on p. 8 of the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the inequality uses g_0. The guard excludes n=0 from these comparisons.",
+      "clause": "discrete-log-concavity",
+      "conclusion": "This conjunct of AdmissibleSeq must hold before the coefficient assertion applies.",
+      "definitions": "Discrete log-concavity bounds the product of the neighbors by the square of the center term.",
+      "dependencies": "The inequality follows the definition after equation (3) in §1 of the fixed paper.",
+      "hypotheses": "The guard n≥1 makes n−1 the predecessor and the inequality is weak.",
+      "nonvacuity": "For the constant unit sequence each such comparison holds with equality.",
+      "quantifiers": "Every natural index n with n≥1 is subject to the log-concavity inequality.",
+      "scope_and_credit": "Theorem 2 uses ordinary log-concavity of g, with the same weak inequality as the introductory definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero at i=0 forces the entire sequence to vanish, which conflicts with nontriviality.",
+      "clause": "zero-tail-condition",
+      "conclusion": "The fourth Lean conjunct restricts support to an initial segment or all natural numbers.",
+      "definitions": "Writing j=i+d for natural d gives the zero-propagation condition printed in §1.",
+      "dependencies": "The paper specifies this implication after the discussion of equation (3) on p. 2.",
+      "hypotheses": "If entry i vanishes then entry j vanishes for every j at or after i.",
+      "nonvacuity": "Every entry of the constant unit sequence is nonzero, so it satisfies zero propagation.",
+      "quantifiers": "The implication is quantified over natural indices i and j with i≤j, including j=i.",
+      "scope_and_credit": "The frozen hypothesis follows the explicit condition in §1. The cited upstream witness uses the constant unit sequence, which fulfills it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint μ=−1 and zero shifted bases are included whenever the other bounds hold. Each individual shift is positive.",
+      "clause": "real-shift-domain",
+      "conclusion": "Every triple satisfying those five comparisons is subject to the coefficient conclusion.",
+      "definitions": "The quantities μ, α and β supply the four translated parameters in the two products.",
+      "dependencies": "Conjecture 1 on p. 9 supplies these comparisons. Theorem 2 on p. 8 considers a unit shift.",
+      "hypotheses": "The two positivity constraints on the shifts are strict. The bound on the base and the two bounds on shifted bases are weak.",
+      "nonvacuity": "For example μ=0 and α=β=1 satisfy all bounds. Both shifted bases are strictly positive in the cited witness.",
+      "quantifiers": "For each admissible sequence, the quantifier ranges over all triples of real shifts.",
+      "scope_and_credit": "The “Moreover” sentence permits arbitrary positive real α and β in the printed parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes degree zero. Its strict comparison also applies when the admissible sequence has finite support.",
+      "clause": "universal-strict-coefficient-positivity",
+      "conclusion": "The wording “positive power series coefficients” is encoded as a strict lower bound of zero in every degree.",
+      "definitions": "The expression tested for positivity is the finite weighted Cauchy difference of the two products.",
+      "dependencies": "The degree-wise assertion uses the formal series in equation (20) and the product difference in Conjecture 1.",
+      "hypotheses": "The four sequence conditions and five parameter comparisons are in force before the degree quantifier.",
+      "nonvacuity": "The constant unit sequence lies in the domain and degree two is within the quantified range.",
+      "quantifiers": "Every natural degree m including zero is quantified after the sequence and shift parameters.",
+      "scope_and_credit": "The assertion is the “Moreover” clause of Conjecture 1. The first sentence about log-concavity for positive μ is a separate conjectural claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d151c62b30a7ea1d1004a247ae0284d7d20e07cfb9f9f6bf604c94adc393a3c",
+  "repository": "lean4human/L4H-20261209-165233-9D96-KalmykovKarpReciprocalGammaTuranianCoefficients",
+  "reviewer_operation": "site-review-1MZ79TK54i4txn7sSzCm9wFEDJlDTOGYQ3hneIjH5rM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the “Moreover” sentence of Conjecture 1, with equation (20), the weighted Cauchy expansion, the four sequence conditions, the five shift bounds and strict positivity at every natural degree. The unweighted display immediately afterward corresponds to the constant unit sequence. The first sentence of Conjecture 1 asks independently about log-concavity on (0,∞) for each fixed x≥0. Kalmykov and Karp posed the conjecture, and TrureTuring supplies the cited coefficient counterexample.",
+  "source_digest": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83",
+  "target_id": "proposition"
+}
