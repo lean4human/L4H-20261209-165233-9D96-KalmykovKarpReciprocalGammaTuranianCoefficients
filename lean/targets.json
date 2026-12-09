@@ -24,6 +24,30 @@
           "value": "该猜想询问在原文给定的参数域内，定理 2 的系数正性能否从一个位移固定为 1 推广到两个任意正实数位移。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero, the base endpoint −1 and the two shifted endpoints zero are included. The reciprocal Gamma kernel is zero at its poles.",
+        "correspondence": {
+          "conclusion": "The coefficient of every natural degree is strictly positive for every admissible sequence and every triple in the given real parameter domain.",
+          "correspondence": "The Cauchy formula, sequence conditions, shift bounds and strict all-degree conclusion agree across the English and Chinese readings and the frozen Lean proposition.",
+          "definitions": "Use the reciprocal real Gamma kernel of equation (20), extended by zero at poles, and the finite weighted Cauchy coefficient of the shifted product difference.",
+          "hypotheses": "Theorem 2 supplies nontriviality, nonnegativity and ordinary log-concavity, with the zero condition specified in §1. Conjecture 1 supplies the real shift bounds.",
+          "reviewer": "site-review-1MZ79TK54i4txn7sSzCm9wFEDJlDTOGYQ3hneIjH5rM",
+          "scope": "The recorded target covers the coefficient assertion. The independently worded first sentence concerns log-concavity on the positive μ axis for each fixed nonnegative x.",
+          "source_statement": "The “Moreover” sentence of Conjecture 1 in §3 on p. 9 of arXiv:1206.4814v1 asserts positive coefficients of a shifted Turánian."
+        },
+        "dependencies": "Paper §1 gives the zero condition, §3 introduces formal series, equation (20) supplies the coefficients and Conjecture 1 gives the shift domain. Lean uses Mathlib Gamma and finite sums.",
+        "domains": "The sequence is indexed by natural numbers and has real values. The base and shifts are real, and the degree and summation indices are natural.",
+        "evidence": {
+          "audit_sha256": "e73ca53d1f3aa699afb9d460b2407469c6c7c11346c08d5e2e084fa59e1e6643",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3d151c62b30a7ea1d1004a247ae0284d7d20e07cfb9f9f6bf604c94adc393a3c"
+        },
+        "nonvacuity": "The constant unit sequence satisfies all four sequence conditions. The bounds admit μ=0 and α=β=1, and degree two is allowed.",
+        "preparer": "site-publication-54c72165cf0dae41b56923d0588961aa9cfbc56b",
+        "reviewer": "site-review-1MZ79TK54i4txn7sSzCm9wFEDJlDTOGYQ3hneIjH5rM",
+        "source_sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83",
+        "target_digest": "7ca18ec5e217ece053e39a93c62ee9523121df02ab8034f8a5af1159c6c4cb56"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "54c72165cf0dae41b56923d0588961aa9cfbc56b",
         "sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7ca18ec5e217ece053e39a93c62ee9523121df02ab8034f8a5af1159c6c4cb56"
     }
   }
