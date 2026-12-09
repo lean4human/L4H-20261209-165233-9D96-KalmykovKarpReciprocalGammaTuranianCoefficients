@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165233-9D96-KalmykovKarpReciprocalGammaTuranianCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a sequence $(g_n)_{n\\ge0}$ satisfying the hypotheses below, define the formal series\n$$\ng(\\mu,x)=\\sum_{n=0}^\\infty g_n R(n+\\mu)x^n,\n\\qquad R(t)=\\frac{1}{\\Gamma(t)}.\n$$\nThe reciprocal Gamma function $R$ takes the value zero at each nonpositive integer. Form the Turánian\n$$\n\\Delta_{\\mu,\\alpha,\\beta}(x)\n = g(\\mu+\\alpha,x)g(\\mu+\\beta,x)-g(\\mu,x)g(\\mu+\\alpha+\\beta,x).\n$$\nThe coefficient in degree $m$ is given by the Cauchy product.\n$$\n[x^m]\\Delta_{\\mu,\\alpha,\\beta}(x)\n=\\sum_{k=0}^{m} g_k g_{m-k}\n\\left(R(k+\\mu+\\alpha)R(m-k+\\mu+\\beta)\n      -R(k+\\mu)R(m-k+\\mu+\\alpha+\\beta)\\right).\n$$\nFor every such sequence and every admissible triple of real parameters, is this coefficient strictly positive for every integer $m\\ge0$?",
+          "title": "Kalmykov–Karp Conjecture 1 on positive reciprocal gamma Turánian coefficients",
+          "value": "The conjecture asks whether the coefficient positivity in Theorem 2 extends from a unit shift to arbitrary positive real shifts over the printed parameter range."
+        },
+        "zh": {
+          "statement": "设数列 $(g_n)_{n\\ge0}$ 满足下列假设，定义形式级数\n$$\ng(\\mu,x)=\\sum_{n=0}^\\infty g_n R(n+\\mu)x^n,\n\\qquad R(t)=\\frac{1}{\\Gamma(t)}.\n$$\n倒数伽马函数 $R$ 在每个非正整数处取值为零。考虑 Turán 差式\n$$\n\\Delta_{\\mu,\\alpha,\\beta}(x)\n = g(\\mu+\\alpha,x)g(\\mu+\\beta,x)-g(\\mu,x)g(\\mu+\\alpha+\\beta,x).\n$$\n由柯西乘积得到其 $m$ 次项系数\n$$\n[x^m]\\Delta_{\\mu,\\alpha,\\beta}(x)\n=\\sum_{k=0}^{m} g_k g_{m-k}\n\\left(R(k+\\mu+\\alpha)R(m-k+\\mu+\\beta)\n      -R(k+\\mu)R(m-k+\\mu+\\alpha+\\beta)\\right).\n$$\n对于每个这样的数列与每组满足条件的实参数，这个系数是否对所有整数 $m\\ge0$ 都严格为正？",
+          "title": "Kalmykov–Karp 猜想 1 的倒数伽马 Turán 差式系数正性",
+          "value": "该猜想询问在原文给定的参数域内，定理 2 的系数正性能否从一个位移固定为 1 推广到两个任意正实数位移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "§3, p. 9, Conjecture 1, the sentence beginning “Moreover”. See also Theorem 2 and equation (20), p. 8.",
+        "path": "README.md",
+        "prior_credit": "S. I. Kalmykov and D. B. Karp posed the coefficient conjecture in arXiv:1206.4814v1. TrureTuring formalized an interior counterexample of degree two for the constant unit sequence. The witness is D5.S3.Analytic.ReciprocalGammaTuran.Interior.interior_failure, used in D5.S3.Analytic.ReciprocalGammaTuran.Result.result.",
+        "revision": "54c72165cf0dae41b56923d0588961aa9cfbc56b",
+        "sha256": "8038403d34bdbfd00d73085634a044e8d263adb0da47a67e3184efa97e90ea83"
+      },
+      "state": "preparing",
+      "target_digest": "7ca18ec5e217ece053e39a93c62ee9523121df02ab8034f8a5af1159c6c4cb56"
+    }
+  }
 }
